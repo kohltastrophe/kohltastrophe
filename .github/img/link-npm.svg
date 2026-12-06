@@ -1,0 +1,21 @@
+<svg width="86" height="40" viewBox="0 0 86 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="npm">
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    .tile { animation: m3e-fade 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00) both; animation-timing-function: linear(0, 0.181 8.3%, 0.456 16.7%, 0.672 25%, 0.813 33.3%, 0.897 41.7%, 0.945 50%, 0.971 58.3%, 0.985 66.7%, 0.992 75%, 0.996 83.3%, 0.998 91.7%, 1); }
+    .content-in { animation: m3e-link-pop 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90) 30ms both, m3e-fade 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00) 30ms both; animation-timing-function: linear(0, 0.147 6.3%, 0.44 12.5%, 0.726 18.8%, 0.934 25%, 1.05 31.3%, 1.092 37.5%, 1.088 43.8%, 1.063 50%, 1.035 56.3%, 1.012 62.5%, 0.998 68.8%, 0.992 75%, 0.991 81.3%, 0.993 87.5%, 0.996 93.8%, 1), linear(0, 0.181 8.3%, 0.456 16.7%, 0.672 25%, 0.813 33.3%, 0.897 41.7%, 0.945 50%, 0.971 58.3%, 0.985 66.7%, 0.992 75%, 0.996 83.3%, 0.998 91.7%, 1); }
+    @keyframes m3e-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes m3e-link-pop { from { transform: scale(0.88) translateY(3px); } to { transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .tile, .content-in { animation: none; opacity: 1; transform: none; } }
+  </style>
+  <g class="tile">
+    <rect width="86" height="40" rx="20" fill="#e2e7f3" />
+    <g transform="translate(43, 20)">
+      <g class="content-in">
+        <g transform="translate(-43, -20)">
+          <path fill="#11141c" transform="translate(16, 13) scale(1.1667)" d="M0 0h12v12h-6v-9H3v9H0V0z" />
+          <text x="38" y="25" class="font" fill="#11141c" font-size="14" font-weight="600">npm</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "include": [
+    "kohls-admin/kohls-admin",
+    "infinit-works/plexer"
+  ],
+  "repos": {
+    "kohltastrophe/luau-reactivity-benchmark": {
+      "description": false
+    }
+  }
+}

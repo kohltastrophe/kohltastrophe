@@ -1,5 +1,5 @@
-# Generates `sponsors.svg`, `sponsor-github.svg`, `sponsor-kofi.svg`, and `sponsors.json`
-# onto the orphan `badges` branch without creating bot commits on `main`.
+# Generates `sponsors.svg`, `sponsor-github.svg`, `sponsor-kofi.svg` (plus `-light`/`-dark`
+# pairs via `split_themes`), and `sponsors.json` onto the orphan `badges` branch.
 
 name: Sponsors
 
@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sponsors
+  group: badges-publish
   cancel-in-progress: false
 
 jobs:
@@ -37,3 +37,4 @@ jobs:
       - uses: kohltastrophe/sponsors@v1
         with:
           token: ${{ secrets.SPONSORS_TOKEN || github.token }}
+          split_themes: "true"

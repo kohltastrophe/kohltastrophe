@@ -1,0 +1,72 @@
+# Generates Material 3 Expressive Hero + Top-8 repository SVGs (`hero-*-{light,dark}.svg`,
+# `repo-*-card-{light,dark}.svg`) with embedded repository logos onto the orphan `badges`
+# branch, updating `README.md` on `main` only when the star-sorted Top 8 changes.
+
+name: Profile SVGs
+
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render SVGs without updating badges or README"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - ".github/profile.json"
+      - ".github/scripts/**"
+      - ".github/workflows/profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: badges-publish
+  cancel-in-progress: false
+
+jobs:
+  profile:
+    name: Generate profile SVGs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+
+      - name: Run profile tests
+        run: node --test .github/scripts/*.test.mjs
+
+      - name: Generate and publish profile SVGs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            node .github/scripts/profile.mjs --dry-run
+          else
+            node .github/scripts/profile.mjs --branch badges --push --update-readme
+          fi
+
+      - name: Sync README.md if Top 8 ranking changed
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "chore(readme): sync top repositories"
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && git push; then
+                exit 0
+              fi
+              git rebase --abort 2>/dev/null || true
+              echo "Push failed (attempt ${attempt}), retrying..."
+              sleep 2
+            done
+            exit 1
+          fi
