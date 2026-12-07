@@ -1,0 +1,16 @@
+{
+  "$schema": "https://raw.githubusercontent.com/kohltastrophe/sponsors/main/sponsors.schema.json",
+  "overrides": {
+    "mia": "github:MiaGobble"
+  },
+  "sponsors": [
+    {
+      "github": "MiaGobble",
+      "name": "Mia",
+      "platform": "kofi",
+      "monthly_dollars": 5,
+      "is_one_time": true,
+      "date": "2026-12-06"
+    }
+  ]
+}

@@ -1,31 +1,35 @@
-/** OKLCH/Oklab color math, M3E surface tokens, and kohl.gg spectrum repo themes. */
+/** OKLCH/Oklab color math, M3E surface tokens, and kohl.gg spectrum repo themes.
+ * Canonical defaults mirror https://kohl.gg/theme/tokens.json (m3e-1.5.0). */
 import { clamp } from "./svg-primitives.mjs";
+
+export const KOHL_THEME_TOKENS_URL = "https://kohl.gg/theme/tokens.json";
 
 export const HERO_PALETTE = Object.freeze({
 	light: Object.freeze({
-		bg: "#eaeef8", blobA: "#d5e1ff", blobB: "#cbede8", blobC: "#e3dcf6",
-		chipBg: "#dee4f2", chipText: "#343c50", chipDot: "#2563eb",
-		title: "#11141c", body: "#4c556b",
+		bg: "#ebeff7", blobA: "#d5e1ff", blobB: "#cbede8", blobC: "#e3dcf6",
+		chipBg: "#e3e7f1", chipText: "#4a5266", chipDot: "#2563eb",
+		title: "#0c0e14", body: "#4a5266",
 		webBg: "#e3ecff", webFg: "#173c8a",
 		discordBg: "#e8eaff", discordFg: "#2b3185",
 		emailBg: "#ddf4ee", emailFg: "#0e4d41",
 	}),
 	dark: Object.freeze({
-		bg: "#191f2d", blobA: "#212e54", blobB: "#113338", blobC: "#2a1f42",
-		chipBg: "#242c3f", chipText: "#c5cde0", chipDot: "#60a5fa",
-		title: "#f2f5fc", body: "#9aa5be",
-		webBg: "#1a2847", webFg: "#b7d0ff",
-		discordBg: "#20244a", discordFg: "#c6cbff",
-		emailBg: "#122d2d", emailFg: "#9ce8d6",
+		bg: "#111319", blobA: "#1e2a4a", blobB: "#102e34", blobC: "#261c3d",
+		chipBg: "#171a22", chipText: "#e9eaee", chipDot: "#60a5fa",
+		title: "#e9eaee", body: "#969ba6",
+		webBg: "#172440", webFg: "#b7d0ff",
+		discordBg: "#1d2144", discordFg: "#c6cbff",
+		emailBg: "#112829", emailFg: "#9ce8d6",
 	}),
 });
 
 export const M3E_SURFACE = Object.freeze({
-	light: Object.freeze({ bg: "#eff2f9", fg: "#11141c", sub: "#4c556b", chipBg: "#e2e7f3", chipFg: "#343c50" }),
-	dark: Object.freeze({ bg: "#161b26", fg: "#f2f5fc", sub: "#9aa5be", chipBg: "#212838", chipFg: "#c5cde0" }),
+	light: Object.freeze({ bg: "#ebeff7", fg: "#0c0e14", sub: "#4a5266", chipBg: "#e3e7f1", chipFg: "#4a5266" }),
+	dark: Object.freeze({ bg: "#111319", fg: "#e9eaee", sub: "#969ba6", chipBg: "#171a22", chipFg: "#e9eaee" }),
 });
 
 export const SPECTRUM_RAINBOW = Object.freeze({ l: 0.8, c: 0.2 });
+export const SPECTRUM_RAINBOW_LIGHT = Object.freeze({ l: 0.76, c: 0.22 });
 export const SPECTRUM_SHAPES = Object.freeze(["cookie9", "softBurst", "clover4", "flower", "gem", "arch", "puffyDiamond", "sunny"]);
 const SPECTRUM_LANGUAGE_OKLCH = Object.freeze({
 	JavaScript: [0.82, 0.16, 95], TypeScript: [0.76, 0.14, 245], Luau: [0.76, 0.15, 265],
@@ -115,14 +119,18 @@ function buildTone(surface, accent, tint, [bgA, subA, subW, chipA, chipW, medW, 
 export function buildSpectrumRepoTheme(hueDeg, { shape = "cookie9" } = {}) {
 	const hue = Number.isFinite(Number(hueDeg)) ? Number(hueDeg) : 0;
 	const darkAccent = oklchToHex(SPECTRUM_RAINBOW.l, SPECTRUM_RAINBOW.c, hue);
-	const lightAccent = oklchToHex(0.545, 0.18, hue);
+	const lightAccent = oklchToHex(SPECTRUM_RAINBOW_LIGHT.l, SPECTRUM_RAINBOW_LIGHT.c, hue);
+	const lightIcon = oklchToHex(0.54, 0.19, hue);
 	const lightFg = oklchToHex(0.36, 0.14, hue);
 	return Object.freeze({
 		hue, shape,
-		light: buildTone(M3E_SURFACE.light, lightAccent, lightFg,
-			["#f7f7f8", "#525259", 0.2, "#e8e8ec", 0.35, 0.19, 0.16, 0, 0.1, 0.85, lightFg, 0.72]),
+		light: Object.freeze({
+			...buildTone(M3E_SURFACE.light, lightAccent, lightFg,
+				["#ebeff7", "#4a5266", 0.18, "#e3e7f1", 0.35, 0.2, 0.16, 0, 0.1, 0.85, lightFg, 0.72]),
+			starsIcon: lightIcon,
+		}),
 		dark: buildTone(M3E_SURFACE.dark, darkAccent, darkAccent,
-			["#131316", "#a0a0a8", 0.16, "#24242a", 0.24, 0.21, 0.17, 0.72, 0.12, 0.58, null, 0.86]),
+			["#111319", "#969ba6", 0.16, "#171a22", 0.24, 0.21, 0.17, 0.72, 0.12, 0.58, null, 0.86]),
 	});
 }
 
