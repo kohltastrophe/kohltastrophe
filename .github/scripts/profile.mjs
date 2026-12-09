@@ -5,14 +5,15 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { publishToBranch, updateReadmeReposBlock } from "./git.mjs";
+import { publishToBranch, syncReadmeToBranch, updateReadmeReposBlock } from "./git.mjs";
 import * as gh from "./github.mjs";
 import { DEFAULT_LOGIN } from "./svg-primitives.mjs";
 import * as svg from "./svg-render.mjs";
 
 const CLI_OPTIONS = {
 	login: { type: "string" }, config: { type: "string" }, branch: { type: "string" },
-	output: { type: "string", short: "o" }, "working-directory": { type: "string", short: "C" },
+	"readme-branch": { type: "string" }, output: { type: "string", short: "o" },
+	"working-directory": { type: "string", short: "C" },
 	...Object.fromEntries(
 		["push", "dry-run", "demo", "no-logos", "write-link-badges", "write-discord-badge", "update-readme"]
 			.map((flag) => [flag, { type: "boolean" }]),
@@ -61,9 +62,11 @@ export async function main(argv = process.argv.slice(2)) {
 			"top-repos.json": `${JSON.stringify({ login, limit: config.limit, repositories }, null, 2)}\n`,
 		});
 
+		const readmeBlock = values["update-readme"] || values["readme-branch"]
+			? svg.renderTopReposReadmeBlock(repos, { owner: login, repoName: login, branch: values.branch || "badges" })
+			: "";
 		if (values["update-readme"]) {
-			const block = svg.renderTopReposReadmeBlock(repos, { owner: login, repoName: login, branch: values.branch || "badges" });
-			const { changed } = updateReadmeReposBlock(join(workDir, "README.md"), block, { dryRun });
+			const { changed } = updateReadmeReposBlock(join(workDir, "README.md"), readmeBlock, { dryRun });
 			process.stdout.write(`README.md top repositories block: changed=${changed}${dryTag}\n`);
 		}
 
@@ -75,6 +78,15 @@ export async function main(argv = process.argv.slice(2)) {
 		if (values.branch && !dryRun) {
 			const { updated, pushed } = publishToBranch(writtenPaths, values.branch, Boolean(values.push), workDir);
 			process.stdout.write(`Branch '${values.branch}': updated=${updated}, pushed=${pushed}\n`);
+		}
+
+		if (values["readme-branch"] && !dryRun) {
+			const { updated, pushed, action } = syncReadmeToBranch(
+				readmeBlock, values["readme-branch"], Boolean(values.push), workDir,
+			);
+			process.stdout.write(
+				`Branch '${values["readme-branch"]}' README: action=${action}, updated=${updated}, pushed=${pushed}\n`,
+			);
 		}
 	} finally {
 		if (!values.output) rmSync(tmpDir, { recursive: true, force: true });

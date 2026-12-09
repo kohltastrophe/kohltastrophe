@@ -1913,7 +1913,8 @@ describe("kohltastrophe formal invariants & historical bug property suite", () =
 				["--update-readme"],
 				["--branch", "badges"],
 				["--write-link-badges", "--update-readme", "--branch", "badges"],
-				["--write-discord-badge", "--update-readme", "--branch", "badges", "--push"],
+				["--readme-branch", "main", "--push"],
+				["--write-discord-badge", "--update-readme", "--branch", "badges", "--readme-branch", "main", "--push"],
 			];
 			for (const extra of flagCombos) {
 				const workDir = makeTempDir();

@@ -24,7 +24,14 @@ import {
 	SPECTRUM_RAINBOW,
 	spectrumHue,
 } from "./color.mjs";
-import { publishToBranch, updateReadmeReposBlock } from "./git.mjs";
+import {
+	BOT_EMAIL,
+	BOT_NAME,
+	publishToBranch,
+	README_SYNC_MESSAGE,
+	syncReadmeToBranch,
+	updateReadmeReposBlock,
+} from "./git.mjs";
 import {
 	buildDemoRepos,
 	deriveDarkLogoPath,
@@ -1248,6 +1255,156 @@ describe("profile Material 3 Expressive Top-8 bento SVG generator", () => {
 		// Re-running push=true when remote already matches is a no-op
 		const noOpRes = publishToBranch([svgPath], "badges", true, repo);
 		assert.deepEqual(noOpRes, { updated: false, pushed: false });
+	});
+
+	it("creates, amends, drops, and guards sync commits in syncReadmeToBranch across shallow clones and concurrent pushes", () => {
+		const bareRemote = makeTempDir();
+		execFileSync("git", ["init", "--bare", "-b", "main"], { cwd: bareRemote, stdio: "ignore" });
+
+		const humanRepo = makeTempDir();
+		execFileSync("git", ["clone", bareRemote, humanRepo], { stdio: "ignore" });
+		execFileSync("git", ["config", "user.name", "Kohl"], { cwd: humanRepo, stdio: "ignore" });
+		execFileSync("git", ["config", "user.email", "kohl@example.com"], { cwd: humanRepo, stdio: "ignore" });
+		mkdirSync(join(humanRepo, ".github"), { recursive: true });
+		writeFileSync(join(humanRepo, ".github", "keep.txt"), "keep\n", "utf-8");
+		const makeReadme = (header, block) => `${header}\n<!-- REPOS:START -->\n${block}\n<!-- REPOS:END -->\nfooter\n`;
+		writeFileSync(join(humanRepo, "README.md"), makeReadme("top", "v1"), "utf-8");
+		execFileSync("git", ["add", "."], { cwd: humanRepo, stdio: "ignore" });
+		execFileSync("git", ["commit", "-m", "feat: initial"], { cwd: humanRepo, stdio: "ignore" });
+		execFileSync("git", ["push", "-u", "origin", "main"], { cwd: humanRepo, stdio: "ignore" });
+		const u1 = execFileSync("git", ["rev-parse", "HEAD"], { cwd: humanRepo, encoding: "utf-8" }).trim();
+
+		// Shallow depth=1 clone (same as actions/checkout default)
+		const ciRepo = makeTempDir();
+		execFileSync("git", ["clone", "--depth=1", `file://${bareRemote}`, ciRepo], { stdio: "ignore" });
+
+		// Input validation
+		assert.throws(() => syncReadmeToBranch("x", "-bad", false, ciRepo), /Invalid git branch name/);
+		assert.throws(() => syncReadmeToBranch("x", "main", false, ciRepo, { readmeFile: "sub/README.md" }), /Invalid root file name/);
+
+		// 1. First sync on top of human commit creates a new bot sync commit
+		const c1 = syncReadmeToBranch("v2", "main", true, ciRepo);
+		assert.equal(c1.action, "created");
+		assert.equal(c1.updated, true);
+		assert.equal(c1.pushed, true);
+		assert.equal(
+			execFileSync("git", ["rev-list", "--count", "main"], { cwd: bareRemote, encoding: "utf-8" }).trim(),
+			"2",
+		);
+		assert.equal(
+			execFileSync("git", ["show", "-s", "--format=%an|%ae|%s", "main"], { cwd: bareRemote, encoding: "utf-8" }).trim(),
+			`${BOT_NAME}|${BOT_EMAIL}|${README_SYNC_MESSAGE}`,
+		);
+		assert.equal(
+			execFileSync("git", ["cat-file", "blob", "main:.github/keep.txt"], { cwd: bareRemote, encoding: "utf-8" }),
+			"keep\n",
+		);
+
+		// 2. Identical content is a no-op (does not amend or push)
+		const noop = syncReadmeToBranch("v2", "main", true, ciRepo);
+		assert.deepEqual(noop, { updated: false, pushed: false, action: "noop", commitSha: c1.commitSha });
+
+		// 3. Subsequent sync amends the existing bot sync commit instead of adding commit noise
+		const c2 = syncReadmeToBranch("v3", "main", true, ciRepo);
+		assert.equal(c2.action, "amended");
+		assert.equal(c2.updated, true);
+		assert.equal(c2.pushed, true);
+		assert.notEqual(c2.commitSha, c1.commitSha);
+		assert.equal(
+			execFileSync("git", ["rev-list", "--count", "main"], { cwd: bareRemote, encoding: "utf-8" }).trim(),
+			"2",
+		);
+		assert.equal(
+			execFileSync("git", ["rev-parse", "main~1"], { cwd: bareRemote, encoding: "utf-8" }).trim(),
+			u1,
+		);
+		assert.equal(
+			execFileSync("git", ["cat-file", "blob", "main:README.md"], { cwd: bareRemote, encoding: "utf-8" }),
+			makeReadme("top", "v3"),
+		);
+
+		// 4. Reverting back to the parent commit's README drops the redundant sync commit cleanly
+		const dropped = syncReadmeToBranch("v1", "main", true, ciRepo);
+		assert.equal(dropped.action, "dropped");
+		assert.equal(dropped.updated, true);
+		assert.equal(dropped.pushed, true);
+		assert.equal(dropped.commitSha, u1);
+		assert.equal(
+			execFileSync("git", ["rev-list", "--count", "main"], { cwd: bareRemote, encoding: "utf-8" }).trim(),
+			"1",
+		);
+
+		// 5. Concurrent human push (editing README outside markers + adding another file) is never clobbered or amended
+		const s1 = syncReadmeToBranch("v2", "main", true, ciRepo);
+		assert.equal(s1.action, "created");
+		execFileSync("git", ["pull", "--rebase", "origin", "main"], { cwd: humanRepo, stdio: "ignore" });
+		writeFileSync(join(humanRepo, "README.md"), makeReadme("top-human", "v2"), "utf-8");
+		writeFileSync(join(humanRepo, "notes.txt"), "hi\n", "utf-8");
+		execFileSync("git", ["add", "."], { cwd: humanRepo, stdio: "ignore" });
+		execFileSync("git", ["commit", "-m", README_SYNC_MESSAGE], { cwd: humanRepo, stdio: "ignore" });
+		execFileSync("git", ["push", "origin", "main"], { cwd: humanRepo, stdio: "ignore" });
+		const humanTip = execFileSync("git", ["rev-parse", "HEAD"], { cwd: humanRepo, encoding: "utf-8" }).trim();
+
+		const afterHuman = syncReadmeToBranch("v4", "main", true, ciRepo);
+		assert.equal(afterHuman.action, "created");
+		assert.equal(
+			execFileSync("git", ["rev-parse", "main~1"], { cwd: bareRemote, encoding: "utf-8" }).trim(),
+			humanTip,
+		);
+		assert.equal(
+			execFileSync("git", ["cat-file", "blob", "main:README.md"], { cwd: bareRemote, encoding: "utf-8" }),
+			makeReadme("top-human", "v4"),
+		);
+		assert.equal(
+			execFileSync("git", ["cat-file", "blob", "main:notes.txt"], { cwd: bareRemote, encoding: "utf-8" }),
+			"hi\n",
+		);
+
+		// 6. Safety guard: a bot commit touching another file alongside README.md is never amended
+		execFileSync("git", ["pull", "--rebase", "origin", "main"], { cwd: humanRepo, stdio: "ignore" });
+		writeFileSync(join(humanRepo, "README.md"), makeReadme("top-human", "v5"), "utf-8");
+		writeFileSync(join(humanRepo, "extra.txt"), "extra\n", "utf-8");
+		execFileSync("git", ["add", "."], { cwd: humanRepo, stdio: "ignore" });
+		execFileSync("git", ["commit", "-m", README_SYNC_MESSAGE], {
+			cwd: humanRepo,
+			stdio: "ignore",
+			env: {
+				...process.env,
+				GIT_AUTHOR_NAME: BOT_NAME, GIT_AUTHOR_EMAIL: BOT_EMAIL,
+				GIT_COMMITTER_NAME: BOT_NAME, GIT_COMMITTER_EMAIL: BOT_EMAIL,
+			},
+		});
+		execFileSync("git", ["push", "origin", "main"], { cwd: humanRepo, stdio: "ignore" });
+		const multiFileBotTip = execFileSync("git", ["rev-parse", "HEAD"], { cwd: humanRepo, encoding: "utf-8" }).trim();
+
+		const afterMultiFile = syncReadmeToBranch("v6", "main", true, ciRepo);
+		assert.equal(afterMultiFile.action, "created");
+		assert.equal(
+			execFileSync("git", ["rev-parse", "main~1"], { cwd: bareRemote, encoding: "utf-8" }).trim(),
+			multiFileBotTip,
+		);
+
+		// 7. Local-only mode (push=false) creates, amends, and drops on a local branch
+		const localRepo = makeTempDir();
+		initTempGitRepo(localRepo);
+		execFileSync("git", ["checkout", "-b", "main"], { cwd: localRepo, stdio: "ignore" });
+		writeFileSync(join(localRepo, "README.md"), makeReadme("local", "l1"), "utf-8");
+		execFileSync("git", ["add", "README.md"], { cwd: localRepo, stdio: "ignore" });
+		execFileSync("git", ["commit", "-m", "feat: local init"], { cwd: localRepo, stdio: "ignore" });
+		const localBase = execFileSync("git", ["rev-parse", "main"], { cwd: localRepo, encoding: "utf-8" }).trim();
+
+		const l1 = syncReadmeToBranch("l2", "main", false, localRepo);
+		assert.equal(l1.action, "created");
+		assert.equal(l1.pushed, false);
+		const l2 = syncReadmeToBranch("l3", "main", false, localRepo);
+		assert.equal(l2.action, "amended");
+		assert.equal(
+			execFileSync("git", ["rev-parse", "main~1"], { cwd: localRepo, encoding: "utf-8" }).trim(),
+			localBase,
+		);
+		const l3 = syncReadmeToBranch("l1", "main", false, localRepo);
+		assert.equal(l3.action, "dropped");
+		assert.equal(l3.commitSha, localBase);
 	});
 
 	it("fetches top repos via mocked GraphQL and deduplicates extraTargets case-insensitively", async () => {
