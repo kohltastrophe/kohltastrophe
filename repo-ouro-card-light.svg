@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422 90" width="422" height="90" role="img" aria-label="ouro: Luau lexer, parser, compiler, and VM written in Luau. (8 stars, 0 forks)">
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    .tile { animation: m3e-card-scale 500ms cubic-bezier(0.38, 1.21, 0.22, 1.00) var(--d, 0ms) both, m3e-fade 200ms cubic-bezier(0.34, 0.80, 0.34, 1.00) var(--d, 0ms) both; animation-timing-function: linear(0, 0.134 6.2%, 0.383 12.5%, 0.619 18.8%, 0.796 25%, 0.909 31.2%, 0.973 37.5%, 1.003 43.8%, 1.014 50%, 1.015 56.2%, 1.012 62.5%, 1.008 68.8%, 1.005 75%, 1.002 81.2%, 1.001 87.5%, 1 93.8%, 1), linear(0, 0.144 8.3%, 0.385 16.7%, 0.594 25%, 0.745 33.3%, 0.845 41.7%, 0.908 50%, 0.947 58.3%, 0.969 66.7%, 0.983 75%, 0.99 83.3%, 0.995 91.7%, 1); }
+    .medallion-in { animation: m3e-pop-spatial 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90) calc(var(--d, 0ms) + 45ms) both, m3e-fade 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00) calc(var(--d, 0ms) + 45ms) both; animation-timing-function: linear(0, 0.147 6.2%, 0.44 12.5%, 0.726 18.8%, 0.934 25%, 1.05 31.2%, 1.092 37.5%, 1.088 43.8%, 1.063 50%, 1.035 56.2%, 1.012 62.5%, 0.998 68.8%, 0.992 75%, 0.991 81.2%, 0.993 87.5%, 0.996 93.8%, 1), linear(0, 0.181 8.3%, 0.456 16.7%, 0.672 25%, 0.813 33.3%, 0.897 41.7%, 0.945 50%, 0.971 58.3%, 0.985 66.7%, 0.992 75%, 0.996 83.3%, 0.998 91.7%, 1); }
+    .copy-in { animation: m3e-copy-move 500ms cubic-bezier(0.38, 1.21, 0.22, 1.00) calc(var(--d, 0ms) + 70ms) both, m3e-fade 200ms cubic-bezier(0.34, 0.80, 0.34, 1.00) calc(var(--d, 0ms) + 70ms) both; animation-timing-function: linear(0, 0.134 6.2%, 0.383 12.5%, 0.619 18.8%, 0.796 25%, 0.909 31.2%, 0.973 37.5%, 1.003 43.8%, 1.014 50%, 1.015 56.2%, 1.012 62.5%, 1.008 68.8%, 1.005 75%, 1.002 81.2%, 1.001 87.5%, 1 93.8%, 1), linear(0, 0.144 8.3%, 0.385 16.7%, 0.594 25%, 0.745 33.3%, 0.845 41.7%, 0.908 50%, 0.947 58.3%, 0.969 66.7%, 0.983 75%, 0.99 83.3%, 0.995 91.7%, 1); }
+    .pills-in { animation: m3e-pills-move 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90) calc(var(--d, 0ms) + 100ms) both, m3e-fade 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00) calc(var(--d, 0ms) + 100ms) both; animation-timing-function: linear(0, 0.147 6.2%, 0.44 12.5%, 0.726 18.8%, 0.934 25%, 1.05 31.2%, 1.092 37.5%, 1.088 43.8%, 1.063 50%, 1.035 56.2%, 1.012 62.5%, 0.998 68.8%, 0.992 75%, 0.991 81.2%, 0.993 87.5%, 0.996 93.8%, 1), linear(0, 0.181 8.3%, 0.456 16.7%, 0.672 25%, 0.813 33.3%, 0.897 41.7%, 0.945 50%, 0.971 58.3%, 0.985 66.7%, 0.992 75%, 0.996 83.3%, 0.998 91.7%, 1); }
+    .wm-spin-cw { animation: m3e-spin-cw 56s linear infinite; }
+    .wm-spin-ccw { animation: m3e-spin-ccw 60s linear infinite; }
+    .wm-breathe { animation: m3e-breathe 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate; }
+    .frame-spin-cw { animation: m3e-spin-cw 48s linear infinite; }
+    .frame-spin-ccw { animation: m3e-spin-ccw 52s linear infinite; }
+    .frame-breathe { animation: m3e-breathe 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate; }
+    @keyframes m3e-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes m3e-card-scale { from { transform: scale(0.95); } to { transform: none; } }
+    @keyframes m3e-pop-spatial { from { transform: scale(0.76) rotate(-10deg); } to { transform: none; } }
+    @keyframes m3e-copy-move { from { transform: translateY(8px); } to { transform: none; } }
+    @keyframes m3e-pills-move { from { transform: translateY(5px); } to { transform: none; } }
+    @keyframes m3e-spin-cw { to { transform: rotate(360deg); } }
+    @keyframes m3e-spin-ccw { to { transform: rotate(-360deg); } }
+    @keyframes m3e-breathe { from { transform: scale(0.97) rotate(-2deg); } to { transform: scale(1.04) rotate(2deg); } }
+    @media (prefers-reduced-motion: reduce) { .tile, .medallion-in, .copy-in, .pills-in, .wm-spin-cw, .wm-spin-ccw, .wm-breathe, .frame-spin-cw, .frame-spin-ccw, .frame-breathe { animation: none; opacity: 1; transform: none; } }
+  </style>
+  <defs>
+    <clipPath id="card-clip"><path d="M 24 1 H 398 A 20 20 0 0 1 418 21 V 69 A 20 20 0 0 1 398 89 H 24 A 20 20 0 0 1 4 69 V 21 A 20 20 0 0 1 24 1 Z" /></clipPath>
+    <radialGradient id="card-wash" cx="14%" cy="8%" r="74%" fx="14%" fy="8%"><stop offset="0%" stop-color="#00c3f5" stop-opacity="0.12" /><stop offset="48%" stop-color="#00c3f5" stop-opacity="0.045" /><stop offset="100%" stop-color="#00c3f5" stop-opacity="0" /></radialGradient>
+  </defs>
+  <g transform="translate(211, 45)">
+    <g class="tile" style="--d:320ms">
+      <g transform="translate(-211, -45)">
+        <path d="M 24 1 H 398 A 20 20 0 0 1 418 21 V 69 A 20 20 0 0 1 398 89 H 24 A 20 20 0 0 1 4 69 V 21 A 20 20 0 0 1 24 1 Z" fill="#dcebf7" />
+        <g clip-path="url(#card-clip)">
+          <rect x="4" y="1" width="414" height="88" fill="url(#card-wash)" />
+          <g transform="translate(404, 95)"><path class="wm-breathe" d="M 0 -54 H 0 A 54 54 0 0 1 54 0 V 35.64 A 18.36 18.36 0 0 1 35.64 54 H -35.64 A 18.36 18.36 0 0 1 -54 35.64 V 0 A 54 54 0 0 1 0 -54 Z" fill="#00c3f5" fill-opacity="0.09" /></g>
+          <g transform="translate(42, 45)">
+            <g class="medallion-in">
+          <path class="frame-breathe" d="M 0 -22 H 0 A 22 22 0 0 1 22 0 V 14.52 A 7.48 7.48 0 0 1 14.52 22 H -14.52 A 7.48 7.48 0 0 1 -22 14.52 V 0 A 22 22 0 0 1 0 -22 Z" fill="#bfe4f7" />
+          <image x="-11.0" y="-11.0" width="22" height="22" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImEiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMDhmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzgwZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHBhdGggZmlsbD0idXJsKCNhKSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzAgN0wzNS43NyAxLjIzQTMxIDMxIDAgMSAxIDMyIDFMMjYgN0wzMiAxM0ExOSAxOSAwIDEgMCAzNi41NSAxMy41NVpNMjIuNTAgMTAuMDNBMi40MyAyLjQzIDAgMSAwIDE3LjY0IDEwLjAzQTIuNDMgMi40MyAwIDEgMCAyMi41MCAxMC4wM1oiLz4KPC9zdmc+Cg==" preserveAspectRatio="xMidYMid meet" />
+            </g>
+          </g>
+          <g class="copy-in">
+            <text class="font" x="76" y="40" fill="#0c0e14" font-size="16" font-weight="600" letter-spacing="-0.02em">ouro</text>
+            <text class="font" x="76" y="60.0" fill="#405063" font-size="12" font-weight="400">Luau lexer, parser, compiler, and VM written in Luau.</text>
+          </g>
+          <g class="pills-in">
+            <rect x="267.3" y="11" width="55" height="20" rx="10" fill="#cde2f2" />
+            <circle cx="278.9" cy="21.0" r="3.1" fill="#3d63be" />
+            <text class="font" x="287.0" y="24.8" fill="#0f202a" font-size="11" font-weight="600">Luau</text>
+            <rect x="327.8" y="11" width="38.4" height="20" rx="10" fill="#c5e5f7" />
+            <path transform="translate(335.9, 15.2) scale(0.72)" fill="#007a9b" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" />
+            <text class="font" x="351.2" y="24.8" fill="#004458" font-size="11" font-weight="600" style="font-variant-numeric: tabular-nums;">8</text>
+            <rect x="371.7" y="11" width="36.3" height="20" rx="10" fill="#cee7f7" />
+            <path transform="translate(378.8, 15.2) scale(0.72)" fill="#009dc6" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z" />
+            <text class="font" x="393.0" y="24.8" fill="#073b4d" font-size="11" font-weight="600" style="font-variant-numeric: tabular-nums;">0</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

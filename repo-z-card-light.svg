@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422 90" width="422" height="90" role="img" aria-label="Z: Efficient, schematized buffer serialization for Roblox Luau. (13 stars, 2 forks)">
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    .tile { animation: m3e-card-scale 500ms cubic-bezier(0.38, 1.21, 0.22, 1.00) var(--d, 0ms) both, m3e-fade 200ms cubic-bezier(0.34, 0.80, 0.34, 1.00) var(--d, 0ms) both; animation-timing-function: linear(0, 0.134 6.2%, 0.383 12.5%, 0.619 18.8%, 0.796 25%, 0.909 31.2%, 0.973 37.5%, 1.003 43.8%, 1.014 50%, 1.015 56.2%, 1.012 62.5%, 1.008 68.8%, 1.005 75%, 1.002 81.2%, 1.001 87.5%, 1 93.8%, 1), linear(0, 0.144 8.3%, 0.385 16.7%, 0.594 25%, 0.745 33.3%, 0.845 41.7%, 0.908 50%, 0.947 58.3%, 0.969 66.7%, 0.983 75%, 0.99 83.3%, 0.995 91.7%, 1); }
+    .medallion-in { animation: m3e-pop-spatial 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90) calc(var(--d, 0ms) + 45ms) both, m3e-fade 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00) calc(var(--d, 0ms) + 45ms) both; animation-timing-function: linear(0, 0.147 6.2%, 0.44 12.5%, 0.726 18.8%, 0.934 25%, 1.05 31.2%, 1.092 37.5%, 1.088 43.8%, 1.063 50%, 1.035 56.2%, 1.012 62.5%, 0.998 68.8%, 0.992 75%, 0.991 81.2%, 0.993 87.5%, 0.996 93.8%, 1), linear(0, 0.181 8.3%, 0.456 16.7%, 0.672 25%, 0.813 33.3%, 0.897 41.7%, 0.945 50%, 0.971 58.3%, 0.985 66.7%, 0.992 75%, 0.996 83.3%, 0.998 91.7%, 1); }
+    .copy-in { animation: m3e-copy-move 500ms cubic-bezier(0.38, 1.21, 0.22, 1.00) calc(var(--d, 0ms) + 70ms) both, m3e-fade 200ms cubic-bezier(0.34, 0.80, 0.34, 1.00) calc(var(--d, 0ms) + 70ms) both; animation-timing-function: linear(0, 0.134 6.2%, 0.383 12.5%, 0.619 18.8%, 0.796 25%, 0.909 31.2%, 0.973 37.5%, 1.003 43.8%, 1.014 50%, 1.015 56.2%, 1.012 62.5%, 1.008 68.8%, 1.005 75%, 1.002 81.2%, 1.001 87.5%, 1 93.8%, 1), linear(0, 0.144 8.3%, 0.385 16.7%, 0.594 25%, 0.745 33.3%, 0.845 41.7%, 0.908 50%, 0.947 58.3%, 0.969 66.7%, 0.983 75%, 0.99 83.3%, 0.995 91.7%, 1); }
+    .pills-in { animation: m3e-pills-move 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90) calc(var(--d, 0ms) + 100ms) both, m3e-fade 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00) calc(var(--d, 0ms) + 100ms) both; animation-timing-function: linear(0, 0.147 6.2%, 0.44 12.5%, 0.726 18.8%, 0.934 25%, 1.05 31.2%, 1.092 37.5%, 1.088 43.8%, 1.063 50%, 1.035 56.2%, 1.012 62.5%, 0.998 68.8%, 0.992 75%, 0.991 81.2%, 0.993 87.5%, 0.996 93.8%, 1), linear(0, 0.181 8.3%, 0.456 16.7%, 0.672 25%, 0.813 33.3%, 0.897 41.7%, 0.945 50%, 0.971 58.3%, 0.985 66.7%, 0.992 75%, 0.996 83.3%, 0.998 91.7%, 1); }
+    .wm-spin-cw { animation: m3e-spin-cw 56s linear infinite; }
+    .wm-spin-ccw { animation: m3e-spin-ccw 60s linear infinite; }
+    .wm-breathe { animation: m3e-breathe 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate; }
+    .frame-spin-cw { animation: m3e-spin-cw 48s linear infinite; }
+    .frame-spin-ccw { animation: m3e-spin-ccw 52s linear infinite; }
+    .frame-breathe { animation: m3e-breathe 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate; }
+    @keyframes m3e-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes m3e-card-scale { from { transform: scale(0.95); } to { transform: none; } }
+    @keyframes m3e-pop-spatial { from { transform: scale(0.76) rotate(-10deg); } to { transform: none; } }
+    @keyframes m3e-copy-move { from { transform: translateY(8px); } to { transform: none; } }
+    @keyframes m3e-pills-move { from { transform: translateY(5px); } to { transform: none; } }
+    @keyframes m3e-spin-cw { to { transform: rotate(360deg); } }
+    @keyframes m3e-spin-ccw { to { transform: rotate(-360deg); } }
+    @keyframes m3e-breathe { from { transform: scale(0.97) rotate(-2deg); } to { transform: scale(1.04) rotate(2deg); } }
+    @media (prefers-reduced-motion: reduce) { .tile, .medallion-in, .copy-in, .pills-in, .wm-spin-cw, .wm-spin-ccw, .wm-breathe, .frame-spin-cw, .frame-spin-ccw, .frame-breathe { animation: none; opacity: 1; transform: none; } }
+  </style>
+  <defs>
+    <clipPath id="card-clip"><path d="M 24 1 H 398 A 20 20 0 0 1 418 21 V 69 A 20 20 0 0 1 398 89 H 24 A 20 20 0 0 1 4 69 V 21 A 20 20 0 0 1 24 1 Z" /></clipPath>
+    <radialGradient id="card-wash" cx="14%" cy="8%" r="74%" fx="14%" fy="8%"><stop offset="0%" stop-color="#6dcd09" stop-opacity="0.12" /><stop offset="48%" stop-color="#6dcd09" stop-opacity="0.045" /><stop offset="100%" stop-color="#6dcd09" stop-opacity="0" /></radialGradient>
+  </defs>
+  <g transform="translate(211, 45)">
+    <g class="tile" style="--d:240ms">
+      <g transform="translate(-211, -45)">
+        <path d="M 24 1 H 398 A 20 20 0 0 1 418 21 V 69 A 20 20 0 0 1 398 89 H 24 A 20 20 0 0 1 4 69 V 21 A 20 20 0 0 1 24 1 Z" fill="#dfece5" />
+        <g clip-path="url(#card-clip)">
+          <rect x="4" y="1" width="414" height="88" fill="url(#card-wash)" />
+          <g transform="translate(404, 95)"><path class="wm-spin-ccw" d="M 54.00 0.00 C 54.00 7.09 41.75 11.20 39.60 16.40 C 37.44 21.60 43.20 33.17 38.18 38.18 C 33.17 43.20 21.60 37.44 16.40 39.60 C 11.20 41.75 7.09 54.00 0.00 54.00 C -7.09 54.00 -11.20 41.75 -16.40 39.60 C -21.60 37.44 -33.17 43.20 -38.18 38.18 C -43.20 33.17 -37.44 21.60 -39.60 16.40 C -41.75 11.20 -54.00 7.09 -54.00 0.00 C -54.00 -7.09 -41.75 -11.20 -39.60 -16.40 C -37.44 -21.60 -43.20 -33.17 -38.18 -38.18 C -33.17 -43.20 -21.60 -37.44 -16.40 -39.60 C -11.20 -41.75 -7.09 -54.00 -0.00 -54.00 C 7.09 -54.00 11.20 -41.75 16.40 -39.60 C 21.60 -37.44 33.17 -43.20 38.18 -38.18 C 43.20 -33.17 37.44 -21.60 39.60 -16.40 C 41.75 -11.20 54.00 -7.09 54.00 0.00 Z" fill="#6dcd09" fill-opacity="0.09" /></g>
+          <g transform="translate(42, 45)">
+            <g class="medallion-in">
+          <path class="frame-spin-cw" d="M 22.00 0.00 C 22.00 2.89 17.01 4.56 16.13 6.68 C 15.26 8.80 17.60 13.51 15.56 15.56 C 13.51 17.60 8.80 15.26 6.68 16.13 C 4.56 17.01 2.89 22.00 0.00 22.00 C -2.89 22.00 -4.56 17.01 -6.68 16.13 C -8.80 15.26 -13.51 17.60 -15.56 15.56 C -17.60 13.51 -15.26 8.80 -16.13 6.68 C -17.01 4.56 -22.00 2.89 -22.00 0.00 C -22.00 -2.89 -17.01 -4.56 -16.13 -6.68 C -15.26 -8.80 -17.60 -13.51 -15.56 -15.56 C -13.51 -17.60 -8.80 -15.26 -6.68 -16.13 C -4.56 -17.01 -2.89 -22.00 -0.00 -22.00 C 2.89 -22.00 4.56 -17.01 6.68 -16.13 C 8.80 -15.26 13.51 -17.60 15.56 -15.56 C 17.60 -13.51 15.26 -8.80 16.13 -6.68 C 17.01 -4.56 22.00 -2.89 22.00 0.00 Z" fill="#c9e7c4" />
+          <text class="font" x="0" y="5.5" text-anchor="middle" fill="#224800" font-size="16" font-weight="700">Z</text>
+            </g>
+          </g>
+          <g class="copy-in">
+            <text class="font" x="76" y="32" fill="#0c0e14" font-size="16" font-weight="600" letter-spacing="-0.02em">Z</text>
+            <text class="font" x="76" y="52.0" fill="#435157" font-size="12" font-weight="400">Efficient, schematized buffer serialization for Roblox</text>
+            <text class="font" x="76" y="68.0" fill="#435157" font-size="12" font-weight="400">Luau.</text>
+          </g>
+          <g class="pills-in">
+            <rect x="260.8" y="11" width="55" height="20" rx="10" fill="#d2e4d7" />
+            <circle cx="272.4" cy="21.0" r="3.1" fill="#3d63be" />
+            <text class="font" x="280.5" y="24.8" fill="#142115" font-size="11" font-weight="600">Luau</text>
+            <rect x="321.3" y="11" width="44.9" height="20" rx="10" fill="#cee8cb" />
+            <path transform="translate(329.4, 15.2) scale(0.72)" fill="#428100" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" />
+            <text class="font" x="344.7" y="24.8" fill="#224800" font-size="11" font-weight="600" style="font-variant-numeric: tabular-nums;">13</text>
+            <rect x="371.7" y="11" width="36.3" height="20" rx="10" fill="#d4ead5" />
+            <path transform="translate(378.8, 15.2) scale(0.72)" fill="#57a505" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z" />
+            <text class="font" x="393.0" y="24.8" fill="#1f3f09" font-size="11" font-weight="600" style="font-variant-numeric: tabular-nums;">2</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
