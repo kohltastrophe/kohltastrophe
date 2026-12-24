@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 422 90" width="422" height="90" role="img" aria-label="plexer: Local SQLite code graph for coding agents. (4 stars, 1 fork)">
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    .tile { animation: m3e-card-scale 500ms cubic-bezier(0.38, 1.21, 0.22, 1.00) var(--d, 0ms) both, m3e-fade 200ms cubic-bezier(0.34, 0.80, 0.34, 1.00) var(--d, 0ms) both; animation-timing-function: linear(0, 0.134 6.2%, 0.383 12.5%, 0.619 18.8%, 0.796 25%, 0.909 31.2%, 0.973 37.5%, 1.003 43.8%, 1.014 50%, 1.015 56.2%, 1.012 62.5%, 1.008 68.8%, 1.005 75%, 1.002 81.2%, 1.001 87.5%, 1 93.8%, 1), linear(0, 0.144 8.3%, 0.385 16.7%, 0.594 25%, 0.745 33.3%, 0.845 41.7%, 0.908 50%, 0.947 58.3%, 0.969 66.7%, 0.983 75%, 0.99 83.3%, 0.995 91.7%, 1); }
+    .medallion-in { animation: m3e-pop-spatial 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90) calc(var(--d, 0ms) + 45ms) both, m3e-fade 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00) calc(var(--d, 0ms) + 45ms) both; animation-timing-function: linear(0, 0.147 6.2%, 0.44 12.5%, 0.726 18.8%, 0.934 25%, 1.05 31.2%, 1.092 37.5%, 1.088 43.8%, 1.063 50%, 1.035 56.2%, 1.012 62.5%, 0.998 68.8%, 0.992 75%, 0.991 81.2%, 0.993 87.5%, 0.996 93.8%, 1), linear(0, 0.181 8.3%, 0.456 16.7%, 0.672 25%, 0.813 33.3%, 0.897 41.7%, 0.945 50%, 0.971 58.3%, 0.985 66.7%, 0.992 75%, 0.996 83.3%, 0.998 91.7%, 1); }
+    .copy-in { animation: m3e-copy-move 500ms cubic-bezier(0.38, 1.21, 0.22, 1.00) calc(var(--d, 0ms) + 70ms) both, m3e-fade 200ms cubic-bezier(0.34, 0.80, 0.34, 1.00) calc(var(--d, 0ms) + 70ms) both; animation-timing-function: linear(0, 0.134 6.2%, 0.383 12.5%, 0.619 18.8%, 0.796 25%, 0.909 31.2%, 0.973 37.5%, 1.003 43.8%, 1.014 50%, 1.015 56.2%, 1.012 62.5%, 1.008 68.8%, 1.005 75%, 1.002 81.2%, 1.001 87.5%, 1 93.8%, 1), linear(0, 0.144 8.3%, 0.385 16.7%, 0.594 25%, 0.745 33.3%, 0.845 41.7%, 0.908 50%, 0.947 58.3%, 0.969 66.7%, 0.983 75%, 0.99 83.3%, 0.995 91.7%, 1); }
+    .pills-in { animation: m3e-pills-move 350ms cubic-bezier(0.42, 1.67, 0.21, 0.90) calc(var(--d, 0ms) + 100ms) both, m3e-fade 150ms cubic-bezier(0.31, 0.94, 0.34, 1.00) calc(var(--d, 0ms) + 100ms) both; animation-timing-function: linear(0, 0.147 6.2%, 0.44 12.5%, 0.726 18.8%, 0.934 25%, 1.05 31.2%, 1.092 37.5%, 1.088 43.8%, 1.063 50%, 1.035 56.2%, 1.012 62.5%, 0.998 68.8%, 0.992 75%, 0.991 81.2%, 0.993 87.5%, 0.996 93.8%, 1), linear(0, 0.181 8.3%, 0.456 16.7%, 0.672 25%, 0.813 33.3%, 0.897 41.7%, 0.945 50%, 0.971 58.3%, 0.985 66.7%, 0.992 75%, 0.996 83.3%, 0.998 91.7%, 1); }
+    .wm-spin-cw { animation: m3e-spin-cw 56s linear infinite; }
+    .wm-spin-ccw { animation: m3e-spin-ccw 60s linear infinite; }
+    .wm-breathe { animation: m3e-breathe 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate; }
+    .frame-spin-cw { animation: m3e-spin-cw 48s linear infinite; }
+    .frame-spin-ccw { animation: m3e-spin-ccw 52s linear infinite; }
+    .frame-breathe { animation: m3e-breathe 10s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate; }
+    @keyframes m3e-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes m3e-card-scale { from { transform: scale(0.95); } to { transform: none; } }
+    @keyframes m3e-pop-spatial { from { transform: scale(0.76) rotate(-10deg); } to { transform: none; } }
+    @keyframes m3e-copy-move { from { transform: translateY(8px); } to { transform: none; } }
+    @keyframes m3e-pills-move { from { transform: translateY(5px); } to { transform: none; } }
+    @keyframes m3e-spin-cw { to { transform: rotate(360deg); } }
+    @keyframes m3e-spin-ccw { to { transform: rotate(-360deg); } }
+    @keyframes m3e-breathe { from { transform: scale(0.97) rotate(-2deg); } to { transform: scale(1.04) rotate(2deg); } }
+    @media (prefers-reduced-motion: reduce) { .tile, .medallion-in, .copy-in, .pills-in, .wm-spin-cw, .wm-spin-ccw, .wm-breathe, .frame-spin-cw, .frame-spin-ccw, .frame-breathe { animation: none; opacity: 1; transform: none; } }
+  </style>
+  <defs>
+    <clipPath id="card-clip"><path d="M 24 1 H 398 A 20 20 0 0 1 418 21 V 69 A 20 20 0 0 1 398 89 H 24 A 20 20 0 0 1 4 69 V 21 A 20 20 0 0 1 24 1 Z" /></clipPath>
+    <radialGradient id="card-wash" cx="14%" cy="8%" r="74%" fx="14%" fy="8%"><stop offset="0%" stop-color="#e29fff" stop-opacity="0.15" /><stop offset="48%" stop-color="#e29fff" stop-opacity="0.055" /><stop offset="100%" stop-color="#e29fff" stop-opacity="0" /></radialGradient>
+  </defs>
+  <g transform="translate(211, 45)">
+    <g class="tile" style="--d:400ms">
+      <g transform="translate(-211, -45)">
+        <path d="M 24 1 H 398 A 20 20 0 0 1 418 21 V 69 A 20 20 0 0 1 398 89 H 24 A 20 20 0 0 1 4 69 V 21 A 20 20 0 0 1 24 1 Z" fill="#221f2c" />
+        <g clip-path="url(#card-clip)">
+          <rect x="4" y="1" width="414" height="88" fill="url(#card-wash)" />
+          <g transform="translate(404, 95)"><path class="wm-spin-ccw" d="M 54.00 0.00 C 54.00 4.72 43.68 7.71 42.68 11.44 C 41.68 15.16 49.12 22.91 46.77 27.00 C 44.41 31.09 33.97 28.51 31.24 31.24 C 28.51 33.97 31.09 44.41 27.00 46.77 C 22.91 49.12 15.16 41.68 11.44 42.68 C 7.71 43.68 4.72 54.00 0.00 54.00 C -4.72 54.00 -7.71 43.68 -11.44 42.68 C -15.16 41.68 -22.91 49.12 -27.00 46.77 C -31.09 44.41 -28.51 33.97 -31.24 31.24 C -33.97 28.51 -44.41 31.09 -46.77 27.00 C -49.12 22.91 -41.68 15.16 -42.68 11.44 C -43.68 7.71 -54.00 4.72 -54.00 0.00 C -54.00 -4.72 -43.68 -7.71 -42.68 -11.44 C -41.68 -15.16 -49.12 -22.91 -46.77 -27.00 C -44.41 -31.09 -33.97 -28.51 -31.24 -31.24 C -28.51 -33.97 -31.09 -44.41 -27.00 -46.77 C -22.91 -49.12 -15.16 -41.68 -11.44 -42.68 C -7.71 -43.68 -4.72 -54.00 -0.00 -54.00 C 4.72 -54.00 7.71 -43.68 11.44 -42.68 C 15.16 -41.68 22.91 -49.12 27.00 -46.77 C 31.09 -44.41 28.51 -33.97 31.24 -31.24 C 33.97 -28.51 44.41 -31.09 46.77 -27.00 C 49.12 -22.91 41.68 -15.16 42.68 -11.44 C 43.68 -7.71 54.00 -4.72 54.00 0.00 Z" fill="#e29fff" fill-opacity="0.1" /></g>
+          <g transform="translate(42, 45)">
+            <g class="medallion-in">
+          <path class="frame-spin-cw" d="M 22.00 0.00 C 22.00 1.92 17.79 3.14 17.39 4.66 C 16.98 6.18 20.01 9.33 19.05 11.00 C 18.09 12.67 13.84 11.62 12.73 12.73 C 11.62 13.84 12.67 18.09 11.00 19.05 C 9.33 20.01 6.18 16.98 4.66 17.39 C 3.14 17.79 1.92 22.00 0.00 22.00 C -1.92 22.00 -3.14 17.79 -4.66 17.39 C -6.18 16.98 -9.33 20.01 -11.00 19.05 C -12.67 18.09 -11.62 13.84 -12.73 12.73 C -13.84 11.62 -18.09 12.67 -19.05 11.00 C -20.01 9.33 -16.98 6.18 -17.39 4.66 C -17.79 3.14 -22.00 1.92 -22.00 0.00 C -22.00 -1.92 -17.79 -3.14 -17.39 -4.66 C -16.98 -6.18 -20.01 -9.33 -19.05 -11.00 C -18.09 -12.67 -13.84 -11.62 -12.73 -12.73 C -11.62 -13.84 -12.67 -18.09 -11.00 -19.05 C -9.33 -20.01 -6.18 -16.98 -4.66 -17.39 C -3.14 -17.79 -1.92 -22.00 -0.00 -22.00 C 1.92 -22.00 3.14 -17.79 4.66 -17.39 C 6.18 -16.98 9.33 -20.01 11.00 -19.05 C 12.67 -18.09 11.62 -13.84 12.73 -12.73 C 13.84 -11.62 18.09 -12.67 19.05 -11.00 C 20.01 -9.33 16.98 -6.18 17.39 -4.66 C 17.79 -3.14 22.00 -1.92 22.00 0.00 Z" fill="#453753" />
+          <image x="-11.0" y="-11.0" width="22" height="22" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iNjIiIHZpZXdCb3g9IjAuMjc1NyAxLjY5IDUuNDQ4NiAyLjYyIiBmaWxsPSJub25lIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlBsZXhlciI+CiAgPHRpdGxlPlBsZXhlcjwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwLjI3NiIgeTE9IjMiIHgyPSI1LjcyNCIgeTI9IjMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0YwMkU4NCIgc3RvcC1vcGFjaXR5PSIuNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjMwJSIgc3RvcC1jb2xvcj0iIzAwOTVGRiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMzAlIiBzdG9wLWNvbG9yPSIjMDA5NUZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNzAlIiBzdG9wLWNvbG9yPSIjMDA5NUZGIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iNzAlIiBzdG9wLWNvbG9yPSIjMDA5NUZGIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRjAyRTg0IiBzdG9wLW9wYWNpdHk9Ii42Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iLjYyIiBkPSJNMi4yOTMgMi4yOTNMMy43MDcgMy43MDdBMSAxIDAgMSAwIDMuNzA3IDIuMjkzTDIuMjkzIDMuNzA3QTEgMSAwIDEgMSAyLjI5MyAyLjI5M1oiLz4KPC9zdmc+Cg==" preserveAspectRatio="xMidYMid meet" />
+            </g>
+          </g>
+          <g class="copy-in">
+            <text class="font" x="76" y="40" fill="#e9eaee" font-size="16" font-weight="600" letter-spacing="-0.02em">plexer</text>
+            <text class="font" x="76" y="60.0" fill="#a29cb4" font-size="12" font-weight="400">Local SQLite code graph for coding agents.</text>
+          </g>
+          <g class="pills-in">
+            <rect x="238.9" y="11" width="83.4" height="20" rx="10" fill="#312c3e" />
+            <circle cx="250.5" cy="21.0" r="3.1" fill="#e5c226" />
+            <text class="font" x="258.6" y="24.8" fill="#e8d9f3" font-size="11" font-weight="600">JavaScript</text>
+            <rect x="327.8" y="11" width="38.4" height="20" rx="10" fill="#3e324b" />
+            <path transform="translate(335.9, 15.2) scale(0.72)" fill="#e29fff" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" />
+            <text class="font" x="351.2" y="24.8" fill="#e5b5fb" font-size="11" font-weight="600" style="font-variant-numeric: tabular-nums;">4</text>
+            <rect x="371.7" y="11" width="36.3" height="20" rx="10" fill="#362d42" />
+            <path transform="translate(378.8, 15.2) scale(0.72)" fill="#e3aafd" d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z" />
+            <text class="font" x="393.0" y="24.8" fill="#e6c0f9" font-size="11" font-weight="600" style="font-variant-numeric: tabular-nums;">1</text>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
